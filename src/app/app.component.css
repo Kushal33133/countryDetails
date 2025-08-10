@@ -1,0 +1,242 @@
+/* Modern Color Scheme */
+:root {
+  --primary-color: #4361ee;
+  --secondary-color: #3f37c9;
+  --background-color: #f8f9fa;
+  --card-color: #ffffff;
+  --text-color: #2b2d42;
+  --text-light: #8d99ae;
+}
+
+/* Base Styles */
+.country-explorer {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--background-color);
+  min-height: 100vh;
+  padding: 2rem;
+  color: var(--text-color);
+}
+
+.header {
+  margin-bottom: 2.5rem;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  color: var(--primary-color);
+  text-align: center;
+}
+
+.search-filter {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+}
+
+.search-input {
+  flex: 1;
+  max-width: 500px;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  font-size: 1rem;
+  transition: box-shadow 0.3s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  box-shadow: 0 2px 12px rgba(67, 97, 238, 0.2);
+}
+
+.region-filter {
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  font-size: 1rem;
+  background-color: white;
+  cursor: pointer;
+}
+
+/* Country Grid */
+.country-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.country-card {
+  background-color: var(--card-color);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.country-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.flag-container {
+  height: 180px;
+  overflow: hidden;
+}
+
+.country-flag {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.country-card:hover .country-flag {
+  transform: scale(1.05);
+}
+
+.country-info {
+  padding: 1.5rem;
+}
+
+.country-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text-color);
+}
+
+.country-details {
+  font-size: 0.95rem;
+}
+
+.country-details p {
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+.country-details strong {
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+/* Loading State */
+.loading {
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.2rem;
+  color: var(--text-light);
+}
+
+/* No Results State */
+.no-results {
+  text-align: center;
+  grid-column: 1 / -1;
+  padding: 3rem;
+  color: var(--text-light);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 2rem;
+  }
+  
+  .search-filter {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .search-input,
+  .region-filter {
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .country-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .country-explorer {
+    padding: 1.5rem;
+  }
+  
+  .country-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.no-country-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem;
+}
+
+.message-container {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.message-icon {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 1.5rem;
+  opacity: 0.7;
+}
+
+.message-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+}
+
+.message-text {
+  color: #7f8c8d;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.reset-button {
+  background-color: #4361ee;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(67, 97, 238, 0.2);
+}
+
+.reset-button:hover {
+  background-color: #3a56d4;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .no-country-message {
+    background-color: #1a1a1a;
+  }
+  .message-title {
+    color: #ecf0f1;
+  }
+  .message-text {
+    color: #bdc3c7;
+  }
+}
